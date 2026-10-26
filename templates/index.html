@@ -1,16 +1,43 @@
-<html lang="en">
+﻿<!DOCTYPE html>
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GUDLFT Registration</title>
+    <meta name="description" content="Connectez-vous au portail GUDLFT pour consulter les compétitions de votre club.">
+    <title>Connexion | GUDLFT</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-    <h1>Welcome to the GUDLFT Registration Portal!</h1>
-    Please enter your secretary email to continue:
-    <form action="showSummary" method="post">
-        <label for="email">Email:</label>
-        <input type="email" name="email" id=""/>
-        <button type="submit">Enter</button>
-    </form>
+    <main class="page">
+        <header class="hero">
+            <span class="brand">GUDLFT · Portail des clubs</span>
+            <h1>Bienvenue sur GUDLFT</h1>
+            <p class="subtitle">
+                Accédez aux compétitions et gérez les réservations de votre club en toute simplicité.
+            </p>
+        </header>
+
+        <section class="panel">
+            <h2>Connexion du secrétaire</h2>
+            <p class="subtitle" style="text-align:left; margin:0;">
+                Saisissez l’adresse e-mail associée à votre club pour continuer.
+            </p>
+
+            <form action="{{ url_for('showSummary') }}" method="post">
+                <div class="form-group">
+                    <label for="email">Adresse e-mail</label>
+                    <input
+                        type="email"
+                        name="email"
+                        id="email"
+                        placeholder="nom@exemple.com"
+                        autocomplete="email"
+                        required
+                    >
+                </div>
+                <button type="submit">Accéder à mon espace</button>
+            </form>
+        </section>
+    </main>
 </body>
 </html>

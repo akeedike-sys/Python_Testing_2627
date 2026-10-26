@@ -1,36 +1,72 @@
-<html lang="en">
+﻿<!DOCTYPE html>
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Summary | GUDLFT Registration</title>
+    <meta name="description" content="Consultez les points de votre club et les compétitions GUDLFT disponibles.">
+    <title>Mon espace | GUDLFT</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-        <h2>Welcome, {{club['email']}} </h2><a href="{{url_for('logout')}}">Logout</a>
+    <main class="page">
+        <header class="topbar">
+            <div>
+                <span class="brand">GUDLFT · Espace club</span>
+                <h2>Bienvenue, {{ club['email'] }}</h2>
+            </div>
+            <a class="logout" href="{{ url_for('logout') }}">Déconnexion</a>
+        </header>
 
-    {% with messages = get_flashed_messages()%}
-    {% if messages %}
-        <ul>
-       {% for message in messages %}
-            <li>{{message}}</li>
-        {% endfor %}
-       </ul>
-    {% endif%}
-    Points available: {{club['points']}}
-    <h3>Competitions:</h3>
-    <ul>
-        {% for comp in competitions%}
-        <li>
-            {{comp['name']}}<br />
-            Date: {{comp['date']}}</br>
-            Number of Places: {{comp['numberOfPlaces']}}
-            {%if comp['numberOfPlaces']|int >0%}
-            <a href="{{ url_for('book',competition=comp['name'],club=club['name']) }}">Book Places</a>
-            {%endif%}
-        </li>
-        <hr />
-        {% endfor %}
-    </ul>
-    {%endwith%}
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <div class="status-message" role="status" aria-live="polite">
+                    <ul>
+                        {% for message in messages %}
+                            <li>{{ message }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            {% endif %}
+        {% endwith %}
 
+        <section class="points-card" aria-label="Solde des points du club">
+            <p class="points-label">Points disponibles</p>
+            <p class="points-value">{{ club['points'] }}</p>
+        </section>
+
+        <section>
+            <h3 class="section-heading">Compétitions à venir</h3>
+
+            {% if competitions %}
+                <ul class="competition-list">
+                    {% for comp in competitions %}
+                        <li class="competition-card">
+                            <h4>{{ comp['name'] }}</h4>
+                            <p class="competition-detail">
+                                <strong>Date :</strong> {{ comp['date'] }}
+                            </p>
+                            <p class="competition-detail">
+                                <strong>Places disponibles :</strong> {{ comp['numberOfPlaces'] }}
+                            </p>
+
+                            {% if comp['numberOfPlaces']|int > 0 %}
+                                <a class="button"
+                                   href="{{ url_for('book', competition=comp['name'], club=club['name']) }}">
+                                    Réserver des places
+                                </a>
+                            {% else %}
+                                <p class="competition-detail">Aucune place disponible.</p>
+                            {% endif %}
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <div class="empty-state">
+                    <strong>Aucune compétition à venir</strong>
+                    <p>De nouvelles compétitions apparaîtront ici lorsqu’elles seront disponibles.</p>
+                </div>
+            {% endif %}
+        </section>
+    </main>
 </body>
 </html>

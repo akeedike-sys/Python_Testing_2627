@@ -1,26 +1,62 @@
-<html lang="en">
+﻿<!DOCTYPE html>
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Booking for {{competition['name']}} || GUDLFT</title>
+    <title>Réservation - {{ competition['name'] }} | GUDLFT</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-    {% with messages = get_flashed_messages() %}
-        {% if messages %}
-            <ul>
-            {% for message in messages %}
-                <li>{{ message }}</li>
-            {% endfor %}
-            </ul>
-        {% endif %}
-    {% endwith %}
-    <h2>{{competition['name']}}</h2>
-    Places available: {{competition['numberOfPlaces']}}
-    <form action="/purchasePlaces" method="post">
-        <input type="hidden" name="club" value="{{club['name']}}">
-        <input type="hidden" name="competition" value="{{competition['name']}}">
-        <label for="places">How many places?</label><input type="number" name="places" id=""/>
-        <button type="submit">Book</button>
-    </form>
+    <main class="booking-page">
+        <a class="back-link" href="{{ url_for('showSummary') }}">← Retour aux compétitions</a>
+
+        <section class="booking-card">
+            <p class="eyebrow">GUDLFT · RÉSERVATION</p>
+            <h1>{{ competition['name'] }}</h1>
+            <p class="booking-description">
+                Réservez vos places pour participer à cette compétition.
+            </p>
+
+            <div class="availability">
+                <span class="availability-label">Places disponibles</span>
+                <strong class="availability-number">
+                    {{ competition['numberOfPlaces'] }}
+                </strong>
+            </div>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    <div class="booking-messages" aria-live="polite">
+                        {% for category, message in messages %}
+                            <div class="booking-message">{{ message }}</div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endwith %}
+
+            <form class="booking-form" action="{{ url_for('purchasePlaces') }}" method="post">
+                <input type="hidden" name="club" value="{{ club['name'] }}">
+                <input type="hidden" name="competition" value="{{ competition['name'] }}">
+
+                <label for="places">Nombre de places à réserver</label>
+                <input
+                    type="number"
+                    name="places"
+                    id="places"
+                    min="1"
+                    max="{{ competition['numberOfPlaces'] }}"
+                    step="1"
+                    required
+                    placeholder="Ex. : 2"
+                >
+
+                <button type="submit" class="booking-button">Confirmer la réservation</button>
+            </form>
+
+            <p class="booking-note">
+                Vérifiez le nombre de places avant de confirmer.
+            </p>
+        </section>
+    </main>
 </body>
 </html>
