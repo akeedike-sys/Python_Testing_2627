@@ -1,0 +1,14 @@
+{
+    "clubs": [
+        {
+            "name": "Load Test Club",
+            "email": "loadtest@example.com",
+            "points": "100000000"
+        },
+        {
+            "name": "Load Test Club B",
+            "email": "loadtest-b@example.com",
+            "points": "100000000"
+        }
+    ]
+}

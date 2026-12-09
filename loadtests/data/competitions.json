@@ -1,0 +1,14 @@
+{
+    "competitions": [
+        {
+            "name": "Load Test Festival",
+            "date": "2030-06-15 10:00:00",
+            "numberOfPlaces": "10000000"
+        },
+        {
+            "name": "Load Test Classic",
+            "date": "2030-11-20 13:30:00",
+            "numberOfPlaces": "10000000"
+        }
+    ]
+}

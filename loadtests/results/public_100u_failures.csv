@@ -1,0 +1,2 @@
+Method,Name,Error,Occurrences,First Seen,Last Seen
+GET,GET /points,CatchResponseError('status 0'),1,2026-12-09T00:52:14Z,2026-12-09T00:52:14Z
